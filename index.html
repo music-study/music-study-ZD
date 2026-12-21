@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吉他练习台 · 节拍器 / 调音器 / 跟弹练习</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== 背景乐器装饰（位于所有内容之下） ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-guitar" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 27c-6.2 0-10.6 4.3-10.6 9.6 0 3.3 1.6 5.6 3.6 7.1-5.2 2.6-8.7 7.6-8.7 13.8 0 7.8 7 13.5 15.7 13.5s15.7-5.7 15.7-13.5c0-6.2-3.5-11.2-8.7-13.8 2-1.5 3.6-3.8 3.6-7.1 0-5.3-4.4-9.6-10.6-9.6z" fill="currentColor" fill-opacity=".14"/>
+      <rect x="29.5" y="9" width="5" height="20" rx="2" fill="currentColor" fill-opacity=".14"/>
+      <rect x="27" y="3.5" width="10" height="7" rx="2.6" fill="currentColor" fill-opacity=".14"/>
+      <circle cx="28.4" cy="6.9" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="35.6" cy="6.9" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="32" cy="50" r="5" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <path d="M30.6 11v19M33.4 11v19" stroke-width="1.3" opacity=".5"/>
+      <rect x="27.5" y="58" width="9" height="3" rx="1.5" fill="currentColor" stroke="none" opacity=".5"/>
+    </g>
+  </symbol>
+  <symbol id="ic-bass" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 25c-6.5 0-11 4.4-11 9.8 0 3.4 1.7 5.8 3.8 7.3-5.3 2.7-8.8 7.7-8.8 14 0 7.7 7.1 13.4 16 13.4s16-5.7 16-13.4c0-6.3-3.5-11.3-8.8-14 2.1-1.5 3.8-3.9 3.8-7.3 0-5.4-4.5-9.8-11-9.8z" fill="currentColor" fill-opacity=".14"/>
+      <rect x="29.5" y="8" width="5" height="20" rx="2" fill="currentColor" fill-opacity=".14"/>
+      <rect x="27" y="2.5" width="10" height="7" rx="2.6" fill="currentColor" fill-opacity=".14"/>
+      <circle cx="28.4" cy="5.9" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="35.6" cy="5.9" r="1.2" fill="currentColor" stroke="none"/>
+      <rect x="25.5" y="45" width="13" height="4" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="25.5" y="52" width="13" height="4" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <path d="M30.7 10v17M33.3 10v17" stroke-width="1.2" opacity=".5"/>
+    </g>
+  </symbol>
+  <symbol id="ic-metro" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="28" y="4" width="8" height="6" rx="2" fill="currentColor" fill-opacity=".2"/>
+      <path d="M32 10 52 55H12z" fill="currentColor" fill-opacity=".12"/>
+      <rect x="9" y="54" width="46" height="6" rx="3" fill="currentColor" fill-opacity=".22"/>
+      <path d="M33 17 22 47" stroke-width="3"/>
+      <circle cx="21.6" cy="48.5" r="4.4" fill="currentColor" fill-opacity=".35" stroke="none"/>
+      <path d="M40 30h6M38 39h9M36 48h12" stroke-width="1.8" opacity=".4"/>
+    </g>
+  </symbol>
+  <symbol id="ic-fork" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 6h6v25a8 8 0 0 0 14 0V6h6v26a14 14 0 0 1-11 13.7V57h7v5H22v-5h7V45.7A14 14 0 0 1 18 32z" fill="currentColor" fill-opacity=".14"/>
+      <circle cx="27" cy="6" r="2.2" fill="currentColor" stroke="none"/>
+      <circle cx="37" cy="6" r="2.2" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-note" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="25" cy="50" rx="9" ry="7" transform="rotate(-18 25 50)" fill="currentColor" fill-opacity=".25"/>
+      <path d="M33 47V12" stroke-width="4.2"/>
+      <path d="M33 12c9 2.5 13 8 12 15-4.5-4.5-8.5-6.5-12-7z" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-keys" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="13" width="88" height="40" rx="8" fill="currentColor" fill-opacity=".1"/>
+      <path d="M17 14v38M30 14v38M43 14v38M56 14v38M69 14v38M82 14v38" stroke-width="1.8" opacity=".45"/>
+      <rect x="12.5" y="13" width="7" height="22" rx="2.5" fill="currentColor" stroke="none"/>
+      <rect x="25.5" y="13" width="7" height="22" rx="2.5" fill="currentColor" stroke="none"/>
+      <rect x="51.5" y="13" width="7" height="22" rx="2.5" fill="currentColor" stroke="none"/>
+      <rect x="64.5" y="13" width="7" height="22" rx="2.5" fill="currentColor" stroke="none"/>
+      <rect x="77.5" y="13" width="7" height="22" rx="2.5" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-drum" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 38v11c0 7 9 12 20 12s20-5 20-12V38" fill="currentColor" fill-opacity=".1"/>
+      <ellipse cx="32" cy="38" rx="20" ry="13" fill="currentColor" fill-opacity=".14"/>
+      <ellipse cx="32" cy="38" rx="13.5" ry="8" fill="currentColor" fill-opacity=".22" stroke="none"/>
+      <path d="M14 12l15 11M50 12L35 23" stroke-width="3.4"/>
+      <circle cx="13" cy="11" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="51" cy="11" r="2.6" fill="currentColor" stroke="none"/>
+      <path d="M18 44v8M46 44v8" stroke-width="2" opacity=".5"/>
+    </g>
+  </symbol>
+  <symbol id="ic-violin" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="7" r="4" fill="currentColor" fill-opacity=".2"/>
+      <rect x="29.5" y="10" width="5" height="15" rx="2" fill="currentColor" fill-opacity=".14"/>
+      <path d="M32 25c-8 0-13 5-13 11 0 4 2 6 4 8-4 2-6 6-6 10 0 6 7 10 15 10s15-4 15-10c0-4-2-8-6-10 2-2 4-4 4-8 0-6-5-11-13-11z" fill="currentColor" fill-opacity=".14"/>
+      <path d="M25 40c-2 3-2 7 0 10M39 40c2 3 2 7 0 10" stroke-width="2" opacity=".5"/>
+      <path d="M10 57 54 13" stroke-width="2.6" opacity=".65"/>
+    </g>
+  </symbol>
+  <symbol id="ic-trumpet" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="30" width="48" height="10" rx="5" fill="currentColor" fill-opacity=".12"/>
+      <path d="M56 26h8l22-12v40L64 42h-8z" fill="currentColor" fill-opacity=".14"/>
+      <rect x="23" y="22" width="5" height="9" rx="2" fill="currentColor" fill-opacity=".18"/>
+      <rect x="33" y="22" width="5" height="9" rx="2" fill="currentColor" fill-opacity=".18"/>
+      <rect x="43" y="22" width="5" height="9" rx="2" fill="currentColor" fill-opacity=".18"/>
+      <rect x="2" y="32" width="8" height="6" rx="3" fill="currentColor" fill-opacity=".18"/>
+      <circle cx="80" cy="34" r="5" fill="currentColor" fill-opacity=".25" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-tri" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 13 53 51H11z" stroke-width="6"/>
+      <path d="M45 8l12 4-2 5-12-4z" fill="currentColor" stroke="none"/>
+      <circle cx="32" cy="42" r="3.4" fill="currentColor" fill-opacity=".3" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-shaker" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="24" cy="23" rx="11" ry="13" fill="currentColor" fill-opacity=".14"/>
+      <rect x="21" y="33" width="6" height="23" rx="3" fill="currentColor" fill-opacity=".14"/>
+      <ellipse cx="44" cy="29" rx="9" ry="11" fill="currentColor" fill-opacity=".14"/>
+      <rect x="41" y="38" width="5" height="19" rx="2.5" fill="currentColor" fill-opacity=".14"/>
+      <circle cx="21" cy="20" r="1.6" fill="currentColor" stroke="none"/>
+      <circle cx="27" cy="26" r="1.6" fill="currentColor" stroke="none"/>
+      <circle cx="42" cy="27" r="1.5" fill="currentColor" stroke="none"/>
+      <circle cx="47" cy="32" r="1.5" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-djembe" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 14h36c5 0 8 3 8 7s-3 7-8 7c-2 16-14 20-14 34 0 5-1 9-3 13H25c-2-4-3-8-3-13 0-14-12-18-14-34-5 0-8-3-8-7s3-7 8-7z" fill="currentColor" fill-opacity=".14"/>
+      <ellipse cx="32" cy="21" rx="18" ry="6" fill="currentColor" fill-opacity=".25" stroke="none"/>
+      <path d="M22 30c1 12 6 18 7 28M42 30c-1 12-6 18-7 28" stroke-width="2" opacity=".45"/>
+    </g>
+  </symbol>
+  <symbol id="ic-harp" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="22" width="84" height="22" rx="9" fill="currentColor" fill-opacity=".14"/>
+      <rect x="14" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="25" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="36" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="47" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="58" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="69" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <rect x="80" y="28" width="6" height="10" rx="2" fill="currentColor" fill-opacity=".3" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-sax" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="4.5" width="11" height="5.5" rx="2.7" transform="rotate(-24 17.5 7.2)"/>
+      <path d="M21 10c-2 6 1 10 7 12l2 1v23c0 7 5 11 12 11h1.5" stroke-width="4.4"/>
+      <path d="M43.5 57.5 46 45.5c3.5-2.6 8-2.4 11 .6l-4.5 12.4z" fill="currentColor" fill-opacity=".18"/>
+      <ellipse cx="51.6" cy="46.4" rx="5.2" ry="2.3" transform="rotate(-18 51.6 46.4)" fill="currentColor" fill-opacity=".3" stroke="none"/>
+      <circle cx="34.6" cy="25" r="1.9" fill="currentColor" stroke="none"/>
+      <circle cx="34.6" cy="32" r="1.9" fill="currentColor" stroke="none"/>
+      <circle cx="34.6" cy="39" r="1.9" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-flute" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="28" width="76" height="8" rx="4" fill="currentColor" fill-opacity=".14"/>
+      <rect x="3" y="27" width="11" height="10" rx="4" fill="currentColor" fill-opacity=".18"/>
+      <circle cx="26" cy="28" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="38" cy="28" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="50" cy="28" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="62" cy="28" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="74" cy="28" r="2.6" fill="currentColor" stroke="none"/>
+      <path d="M84 30v4" stroke-width="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="ic-mic" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="5" width="20" height="27" rx="10" fill="currentColor" fill-opacity=".14"/>
+      <path d="M26 13h12M26 19h12M26 25h12" stroke-width="1.8" opacity=".5"/>
+      <path d="M26 32v5a6 6 0 0 0 12 0v-5"/>
+      <path d="M32 43v12M24 55h16"/>
+    </g>
+  </symbol>
+  <symbol id="ic-tamb" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="32" r="20" fill="currentColor" fill-opacity=".1"/>
+      <circle cx="32" cy="32" r="13.5" fill="currentColor" fill-opacity=".12" stroke="none"/>
+      <circle cx="32" cy="12" r="2.8" fill="currentColor" stroke="none"/>
+      <circle cx="52" cy="32" r="2.8" fill="currentColor" stroke="none"/>
+      <circle cx="32" cy="52" r="2.8" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="32" r="2.8" fill="currentColor" stroke="none"/>
+      <circle cx="46" cy="18" r="2.4" fill="currentColor" stroke="none"/>
+      <circle cx="18" cy="46" r="2.4" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-xylo" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="10" width="72" height="5.5" rx="2.7" fill="currentColor" fill-opacity=".18"/>
+      <rect x="16" y="17.5" width="64" height="5.5" rx="2.7" fill="currentColor" fill-opacity=".18"/>
+      <rect x="20" y="25" width="56" height="5.5" rx="2.7" fill="currentColor" fill-opacity=".18"/>
+      <rect x="24" y="32.5" width="48" height="5.5" rx="2.7" fill="currentColor" fill-opacity=".18"/>
+      <rect x="28" y="40" width="40" height="5.5" rx="2.7" fill="currentColor" fill-opacity=".18"/>
+      <rect x="32" y="47.5" width="32" height="5.5" rx="2.7" fill="currentColor" fill-opacity=".18"/>
+      <path d="M22 58 38 34M74 58 58 34" stroke-width="2.6" opacity=".6"/>
+      <circle cx="39" cy="32" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="57" cy="32" r="2.6" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ic-accordion" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="17" width="16" height="30" rx="4" fill="currentColor" fill-opacity=".14"/>
+      <rect x="41" y="17" width="16" height="30" rx="4" fill="currentColor" fill-opacity=".14"/>
+      <path d="M23 20l4 4-4 4 4 4-4 4 4 4-4 4 4 4" stroke-width="2.4"/>
+      <circle cx="13" cy="25" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="13" cy="32" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="13" cy="39" r="1.8" fill="currentColor" stroke="none"/>
+      <path d="M46 24h6M46 31h6M46 38h6" stroke-width="2" opacity=".55"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="bgArt mode-bg" id="bgArt" aria-hidden="true"></div>
+<div id="diyBg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <h1 id="appTitle" contenteditable="true" spellcheck="false" title="点击可修改名字">吉他练习台</h1>
+  <div class="themeBar">
+    <span class="tbLbl">界面风格</span>
+    <button class="themeArrow" id="themePrev" title="上一个风格">‹</button>
+    <select id="themeSelect" class="themeSelect" title="选择界面风格"></select>
+    <button class="themeArrow" id="themeNext" title="下一个风格">›</button>
+    <label class="tbAuto"><input type="checkbox" id="autoTheme">自动轮换</label>
+    <select id="autoThemeEvery">
+      <option value="20">20 秒</option>
+      <option value="45" selected>45 秒</option>
+      <option value="90">1 分半</option>
+      <option value="180">3 分钟</option>
+      <option value="300">5 分钟</option>
+    </select>
+    <span class="dotRun" id="tbDot"></span>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-page="metro">节拍器</button>
+    <button class="tab" data-page="tuner">调音器</button>
+    <button class="tab" data-page="practice">吉他</button>
+    <button class="tab" data-page="piano">钢琴</button>
+  </div>
+
+  <section class="page on" id="page-metro">
+    <div class="stage">
+      <div class="mHead">
+        <div>
+          <div class="mNum"><span id="mBpm">90</span><small>BPM</small></div>
+          <div class="mTempo" id="mTempo">中速 · Andante</div>
+          <div class="trToast" id="trToast"></div>
+        </div>
+        <div class="row" style="margin:0">
+          <button id="mStart" class="primary big">▶ 开始</button>
+          <button id="mTap">Tap 点速</button>
+        </div>
+      </div>
+
+      <input type="range" id="mRange" min="30" max="240" step="1" value="90">
+
+      <div class="beatRow" id="beatRow"></div>
+      <div class="canvasWrap">
+        <div class="prepBadge" id="prepBadge"><span class="pbNum" id="pbNum">4</span><span class="pbTxt" id="pbTxt">预备</span></div>
+        <canvas id="pendulum"></canvas>
+      </div>
+
+      <div class="bpmTools">
+        <div class="bpmLine">
+          <span class="bpmTag">手动设定</span>
+          <input type="number" id="mBpmInput" min="30" max="240" step="1" value="90" inputmode="numeric">
+          <button id="mBpmSet" class="mini go">确定</button>
+          <span class="bpmDiv"></span>
+          <div class="bpmStep">
+            <button id="mMinus1" class="mini">−1</button>
+            <button id="mMinus" class="mini">−5</button>
+            <button id="mPlus" class="mini">＋5</button>
+            <button id="mPlus1" class="mini">＋1</button>
+          </div>
+          <span class="field" style="margin-left:auto">
+            <label class="chk"><input type="checkbox" id="mVoice" checked>强拍加铃</label>
+          </span>
+        </div>
+        <div class="bpmChips" id="mBpmChips"></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span>节奏设置</span><span id="mStat" class="mStat"></span></div>
+      <div class="grid">
+        <label class="field">拍号
+          <select id="mBeats">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="6">6/8</option>
+            <option value="5">5/4</option>
+            <option value="7">7/8</option>
+          </select>
+        </label>
+        <label class="field">细分
+          <select id="mSub">
+            <option value="1" selected>四分音符</option>
+            <option value="2">八分音符</option>
+            <option value="3">三连音</option>
+            <option value="4">十六分音符</option>
+          </select>
+        </label>
+        <label class="field">音色
+          <span class="selBox">
+            <select id="mSound">
+              <option value="wood">木鱼</option>
+              <option value="click" selected>电子滴答</option>
+              <option value="beep">纯音 Beep</option>
+              <option value="hat">踩镲</option>
+              <option value="mech">机械节拍器</option>
+            </select>
+            <button type="button" class="ordBtn" data-sel="mSound" title="调整音色顺序">⇅</button>
+          </span>
+        </label>
+        <label class="field">音量 <input type="range" id="mVol" min="0" max="100" value="75" style="width:110px"></label>
+        <label class="field">预备节
+          <select id="mCountIn">
+            <option value="0" selected>不预备</option>
+            <option value="b1">1 拍</option>
+            <option value="b2">2 拍</option>
+            <option value="b4">4 拍</option>
+            <option value="b8">8 拍</option>
+            <option value="1">1 小节</option>
+            <option value="2">2 小节</option>
+            <option value="4">4 小节</option>
+          </select>
+        </label>
+        <label class="field">重音
+          <select id="mAccentOn">
+            <option value="0" selected>第 1 拍重音</option>
+            <option value="1">每一拍都重音</option>
+            <option value="2">不加重音</option>
+          </select>
+          <b id="accHint" class="accHint"></b>
+        </label>
+        <label class="field">动画
+          <span class="selBox">
+            <select id="mAnim">
+              <option value="ring" selected>节拍环</option>
+              <option value="muyu">木鱼</option>
+              <option value="pend">机械摆锤</option>
+              <option value="tri">三角铁</option>
+            </select>
+            <button type="button" class="ordBtn" data-sel="mAnim" title="调整动画顺序">⇅</button>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span>速度递增训练（练手速用）</span><span id="trStat" style="font-size:11.5px"></span></div>
+      <div class="grid">
+        <label class="chk"><input type="checkbox" id="trOn">开启递增</label>
+        <label class="field inline">每 <input type="number" id="trBars" value="8" min="1" max="32" style="width:56px"> 小节</label>
+        <label class="field inline">加 <input type="number" id="trStep" value="5" min="1" max="20" style="width:56px"> BPM</label>
+        <label class="field inline">加到 <input type="number" id="trTarget" value="160" min="40" max="260" style="width:64px"> BPM</label>
+      </div>
+      <div class="hint" style="margin-top:10px">例：从 90 开始，每 8 小节 +5，加到 160 就停在那儿。练分解、练换和弦都很好用。</div>
+    </div>
+  </section>
+
+  <section class="page" id="page-tuner">
+    <div class="stage">
+      <div class="tNote" id="tNote">—</div>
+      <div class="tInfo" id="tInfo">点下面「开始听音」，拨一下弦，这里会显示音名和差多少音分</div>
+      <canvas id="tGauge"></canvas>
+      <div class="tCents"><b id="tCents">0</b> 音分 <span id="tState" style="margin-left:8px">—</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span>六根弦 · 点一下播参考音（没麦克风也能调）</span></div>
+      <div class="sList" id="sList"></div>
+      <div class="row" style="margin:12px 0 0">
+        <button id="tStart" class="primary big">开始听音</button>
+        <button id="tStop">停止</button>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <label class="field">标准音 A4
+          <select id="tA4">
+            <option value="440" selected>440 Hz</option>
+            <option value="441">441 Hz</option>
+            <option value="442">442 Hz</option>
+            <option value="432">432 Hz</option>
+          </select>
+        </label>
+        <label class="field">调弦法
+          <select id="tTune">
+            <option value="std" selected>标准调弦 E A D G B E</option>
+            <option value="half">降半音 Eb Ab Db Gb Bb Eb</option>
+            <option value="dropd">Drop D  D A D G B E</option>
+            <option value="dadgad">DADGAD</option>
+          </select>
+        </label>
+      </div>
+      <div class="hint" id="tHint" style="margin-top:12px">
+        指针在中间偏绿＝准了（±5 音分内）。偏左＝低了，把弦钮往紧拧；偏右＝高了，往松拧。拧一点、拨一下，慢慢来。
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-practice">
+  <p class="sub">
+    先练右手拨弦（单音旋律 + 分解和弦），手熟了再练扫弦。分解谱要**先用左手按住和弦**（点上面的和弦按钮＝左手按下去），再按提示拨对应的弦，系统判你弹得准不准。
+  </p>
+
+  <div class="row" id="capoRow"><span class="caplabel">变调夹</span></div>
+  <div id="capoHint" class="capoHint">—</div>
+  <div class="row" id="chordRow"></div>
+
+  <div class="stage">
+    <div class="label">
+      <span>指板 · <b id="curChord">—</b></span>
+      <span id="curNote" style="font-size:12px">—</span>
+    </div>
+    <canvas id="fb"></canvas>
+  </div>
+
+  <div class="stage">
+    <div class="label"><span>拨弦区 · 点弦出声 / 在弦上按住拖动＝拨片划过 / 键盘 <kbd>1</kbd>–<kbd>6</kbd></span></div>
+    <div class="nextHint" id="nextHint">—</div>
+    <canvas id="st"></canvas>
+    <div class="row" style="margin:10px 0 0">
+      <button id="btnArp">分解 53231323</button>
+      <button id="btnDown">下扫</button>
+      <button id="btnUp">上扫</button>
+      <button id="btnMute">制音</button>
+      <span class="hint" style="margin-left:6px">扫弦先放着，练熟拨弦再回来用</span>
+    </div>
+  </div>
+
+  <div class="stage beatRingStage">
+    <div class="label"><span>节拍环</span><span class="hint">开始跟弹后随速度转动 · 可拖动位置，双击复位</span></div>
+    <canvas id="gRing" class="miniRing"></canvas>
+  </div>
+
+  <div class="stage">
+    <div class="label"><span>乐谱</span><span id="scoreInfo" style="font-size:11.5px"></span></div>
+    <div class="row">
+      <select id="songSel"></select>
+      <button id="btnOpen" class="primary">📂 打开本地乐谱</button>
+      <input type="file" id="fileInput" accept=".txt,.md,.json,text/plain" style="display:none">
+    </div>
+    <div id="dropZone" class="drop">也可以把 .txt 乐谱文件直接拖到这个区域</div>
+
+    <details>
+      <summary>查看 / 编辑当前谱子</summary>
+      <textarea id="scoreText" spellcheck="false"></textarea>
+      <div class="row" style="margin:10px 0 0">
+        <button id="btnApply" class="primary">应用这段谱</button>
+      </div>
+      <div class="hint">
+        <b>单音谱</b>（一个记号 = 一拍，<code>-</code> 表示休止）：<br>
+        <code>@type melody</code> / <code>@bpm 88</code> / 然后写 <code>C4 D4 E4</code> 这样的音名，或 <code>2:1</code>（2 弦 1 品）。<br>
+        <b>分解谱</b>（一小节 4 拍，按节奏型依次拨）：<br>
+        <code>@type arp</code> / <code>@pattern R 3 2 3 1 3 2 3</code> / 单音也可以写时值，如 <code>G4:0.5</code> = 半拍（<code>-:0.5</code> = 半拍休止）。<br><b>分解谱</b>（一小节 4 拍，按节奏型依次拨）<br>其中 <code>R</code> 表示该和弦的根音弦（Em 在 6 弦、C 在 5 弦、D 在 4 弦），其余数字是弦号；然后每行写和弦名，如 <code>Em C G D</code>。
+      </div>
+    </details>
+    <div class="scoreViewWrap">
+      <div class="scoreViewTitle">乐谱预览 · 看着谱自己弹</div>
+      <div class="scoreView" id="guitarScoreView"></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="label"><span>跟弹练习</span><span id="pracStat">未开始</span></div>
+    <div class="row">
+      <button id="btnPractice" class="primary">▶ 开始跟弹</button>
+      <button id="btnDemo">🔊 先听一遍</button>
+      <label class="blk">速度 <input type="number" id="bpm" min="40" max="180" step="1"> BPM</label>
+      <label class="chk"><input type="checkbox" id="metroChk" checked>节拍器</label>
+      <label class="chk"><input type="checkbox" id="octChk">低八度</label>
+      <label class="chk"><input type="checkbox" id="strictChk">严格模式（弹错不进下一个音）</label>
+      <label class="chk"><input type="checkbox" id="leftHandChk" checked>左手自己按和弦</label>
+      <span id="countdown" style="font-size:14px;color:var(--amber);font-weight:600"></span>
+    </div>
+    <div class="laneWrap">
+      <div class="hitline"></div>
+      <div id="lane"></div>
+      <div class="laneHint" id="laneHint">点「开始跟弹」，音会从右往左移动到黄线，到线时拨那一根弦</div>
+    </div>
+    <div class="pracRow">
+      <div>现在弹 <b id="targetNote">—</b></div>
+      <div id="judge">—</div>
+      <div>下一个 <span id="nextNote">—</span></div>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+
+  <div class="hint">
+    键盘：<kbd>1</kbd>–<kbd>6</kbd> 拨单弦（1 = 最细的 1 弦）· 鼠标点击弦＝拨那根 · 按住拖动＝拨片划弦（划得越快越响，方向决定弦往哪边振）<br>
+    变调夹只改音高不改指法：夹 2 品时按 C 的指法，实际响的是 D 和弦的音。
+  </div>
+</section>
+
+  <section class="page" id="page-piano">
+    <p class="sub">钢琴练习：键盘 <kbd>1</kbd>–<kbd>7</kbd> 弹当前八度的 do re mi fa sol la si，单独按 <kbd>Shift</kbd> 升高八度、<kbd>Ctrl</kbd> 降低八度（C2–C6），也可鼠标 / 触摸点琴键（含黑键）。<b>任何时候都能自由弹奏</b>；开始跟弹后，弹对目标音才推进，弹其他音照常发声、不会被打断或扣分。</p>
+
+    <div class="stage">
+      <div class="label"><span>键盘映射（1-7 弹奏 · Shift / Ctrl 切换八度）</span><span id="pianoOctLabel">C4</span></div>
+      <div class="keyMapFlex">
+        <div class="keyMap">
+          <div class="keyMapRow"><span class="kmOct">当前音区 <b id="kmOctTag">C4</b></span><span class="kmKeys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd><kbd>7</kbd></span></div>
+          <div class="keyMapRow"><span class="kmOct">切换音区</span><span class="kmKeys"><kbd>Shift</kbd> 升高八度 · <kbd>Ctrl</kbd> 降低八度（C2–C6）</span></div>
+        </div>
+        <div class="keyMapRing">
+          <canvas id="pRing" class="miniRing"></canvas>
+          <div class="keyMapRingCap">节拍环 · 可拖动 · 双击复位</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="blk">音量
+          <input type="range" id="pianoVol" min="0" max="100" value="70" style="width:160px">
+        </label>
+        <span class="hint">1-7 始终弹当前八度的 do~si；单独按 <kbd>Shift</kbd> 升一个八度、<kbd>Ctrl</kbd> 降一个八度；升 / 降半音（黑键）请用鼠标点屏幕琴键</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span>琴键 · <b id="pianoNow">—</b></span><span id="pianoHint" style="font-size:12px"></span></div>
+      <div class="pianoKeys" id="pianoKeys"></div>
+      <div class="hint" style="margin-top:10px">
+        屏幕琴键显示当前八度：7 个白键（do re mi fa sol la si）+ 5 个黑键（升降半音），鼠标 / 触摸可点；按 <kbd>Shift</kbd> / <kbd>Ctrl</kbd> 切换八度后，琴键会跟随重建。
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span>乐谱</span><span id="pianoScoreInfo" style="font-size:11.5px"></span></div>
+      <div class="row">
+        <select id="pianoSongSel"></select>
+        <button id="pianoOpenBtn" class="primary">📂 打开本地乐谱</button>
+        <input type="file" id="pianoFileInput" accept=".txt,.md,.json,text/plain" style="display:none">
+      </div>
+      <div id="pianoDropZone" class="drop">也可以把 .txt 乐谱文件直接拖到这个区域（支持数字简谱 1-7 / 音名 C4）</div>
+      <details>
+        <summary>查看 / 编辑当前谱子</summary>
+        <textarea id="pianoScoreText" spellcheck="false"></textarea>
+        <div class="row" style="margin:10px 0 0">
+          <button id="pianoApplyBtn" class="primary">应用这段谱</button>
+        </div>
+        <div class="hint">
+          数字简谱：<code>1 2 3 5</code> 中音，<code>1'</code> 高八度，<code>5,</code> 低八度，<code>0</code>/<code>-</code> 休止，<code>1:0.5</code> 半拍；也兼容音名 <code>C4 D4 E4</code>。
+        </div>
+      </details>
+      <div class="scoreViewWrap">
+        <div class="scoreViewTitle">乐谱预览 · 看着谱自己弹</div>
+        <div class="scoreView" id="pianoScoreView"></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span>跟弹练习</span><span id="pianoPracStat">未开始</span></div>
+      <div class="row">
+        <button id="pianoBtnPractice" class="primary">▶ 开始跟弹</button>
+        <button id="pianoBtnDemo">🔊 先听一遍</button>
+        <label class="blk">速度 <input type="number" id="pianoBpm" min="40" max="180" step="1" value="80"> BPM</label>
+        <label class="chk"><input type="checkbox" id="pianoMetroChk">节拍器</label>
+        <label class="chk"><input type="checkbox" id="pianoStrictChk" checked>严格模式（弹错不进下一个音）</label>
+        <span id="pianoCountdown" style="font-size:14px;color:var(--amber);font-weight:600"></span>
+      </div>
+      <div class="laneWrap">
+        <div class="hitline"></div>
+        <div id="pianoLane"></div>
+        <div class="laneHint" id="pianoLaneHint">点「开始跟弹」，严格模式下按提示弹对每个音；节奏模式下音符移到黄线时按键</div>
+      </div>
+      <div class="pracRow">
+        <div>现在弹 <b id="pianoTargetNote">—</b></div>
+        <div id="pianoJudge">—</div>
+        <div>下一个 <span id="pianoNextNote">—</span></div>
+      </div>
+      <div class="prog"><i id="pianoProgBar"></i></div>
+    </div>
+  </section>
+</div>
+
+<script src="guitar.js"></script>
+<script src="metronome.js"></script>
+<script src="piano.js"></script>
+
+
+
+<!-- ===== DIY 外观抽屉 ===== -->
+<button id="diyFab" title="自定义配色 / 衣柜">🎨 自定义</button>
+<div id="colorPop" class="colorPop" hidden></div>
+<div id="artEditTip">拖动任意乐器到想要的位置 · 完成后点右下角「完成摆放」</div>
+<div class="editBar" id="editBar">
+  <button id="editPanelBtn">返回设置</button>
+  <button id="editDoneBtn" class="primary">完成摆放</button>
+</div>
+<aside class="diyPanel" id="diyPanel" aria-label="DIY 外观">
+  <div class="diyHead">
+    <b>DIY 外观</b>
+    <div class="dockSeg" id="dockSeg" title="面板停靠位置">
+      <button data-dock="right" title="停靠右侧">▶</button>
+      <button data-dock="left" title="停靠左侧">◀</button>
+    </div>
+    <button class="diyX" id="diyClose" title="关闭">✕</button>
+    <div class="diyTabs" style="padding:0;flex-basis:100%;margin-top:10px">
+      <button class="dtab on" data-tab="art">衣柜</button>
+      <button class="dtab" data-tab="color">自主配色</button>
+    </div>
+  </div>
+  <div class="diyBody" id="paneColor" hidden></div>
+  <div class="diyBody" id="paneArt">
+    <div class="zGroup"><i></i>衣柜</div>
+    <div class="aSeg" id="artMode">
+      <button data-m="off">关闭</button>
+      <button data-m="on">开启装饰</button>
+    </div>
+    <div class="zGroup" id="bgLayLabel"><i></i>布局方式</div>
+    <div class="aSeg" id="artLayExtra" style="margin-top:6px;align-items:center;flex-wrap:wrap">
+      <button id="artRandom">随机组合</button>
+      <button id="randNow" title="立即随机换一批">🔄 立即刷新</button>
+    </div>
+    <div class="aSeg" id="artLay">
+      <button data-l="custom">自由放置</button>
+    </div>
+    <div class="aSeg" id="wmToggleSeg" style="margin-top:6px">
+      <button id="wmToggle" type="button">中央水印：关</button>
+    </div>
+    <div id="centerCtl" hidden>
+      <div class="zGroup"><i></i>中央水印设置 <b id="cWmPage" style="color:var(--accent);font-size:11.5px;font-weight:800;margin-left:4px"></b><span>乐器 / 大小 / 淡化 / 旋转 / 位置</span></div>
+      <div class="tiBox">
+        <label class="tiSl"><i>乐器</i><select id="cInstr"></select></label>
+        <label class="tiSl"><i>大小</i><input type="range" id="cSize" min="60" max="320" step="5" value="100"><b id="cSizeV">100%</b></label>
+        <label class="tiSl"><i>淡化</i><input type="range" id="cFade" min="0" max="95" step="5" value="0"><b id="cFadeV">0%</b></label>
+        <label class="tiSl"><i>旋转</i><input type="range" id="cRot" min="0" max="360" step="1" value="0"><b id="cRotV">0°</b></label>
+        <label class="tiSl"><i>水平位置</i><input type="range" id="cX" min="0" max="100" step="1" value="50"><b id="cXV">50%</b></label>
+        <label class="tiSl"><i>垂直位置</i><input type="range" id="cY" min="0" max="100" step="1" value="44"><b id="cYV">44%</b></label>
+      </div>
+    </div>
+    <div id="artGlobalTune">
+      <div class="zGroup"><i></i>浓淡与大小</div>
+      <label class="aSlider">浓淡<input type="range" id="artOp" min="2" max="100" value="18"><b id="artOpV">18%</b></label>
+      <label class="aSlider">大小<input type="range" id="artSize" min="50" max="200" value="100"><b id="artSizeV">100%</b></label>
+    </div>
+    <div class="zGroup"><i></i>乐器选择 <span>点一下开关</span></div>
+    <div class="aGrid" id="artGrid"></div>
+    <div class="zGroup" id="tuneLabel"><i></i>选中乐器调整 <span id="tuneSel">未选中</span></div>
+    <div id="artTune"></div>
+    <div class="zGroup"><i></i>自由摆放 <span>开启后可在页面上拖动乐器</span></div>
+    <div class="aSeg" id="artDragSeg">
+      <button id="artDragOff" data-d="off">锁定位置</button>
+      <button id="artDragOn" data-d="on">拖动摆放</button>
+    </div>
+    <div class="diyHint">「随机组合」默认开启，开启立即换一批，之后在 10 分钟内随机间隔自动刷新（乐器、数量最多 5 个、大小、位置、角度都随机），也可点「🔄 立即刷新」手动换一批；「自由放置」可拖动摆放，二者二选一。「中央水印」是独立开关，可与随机组合 / 自由放置同时开启；节拍器、调音器、吉他、钢琴四个页面可分别选一种水印乐器，并调大小、淡化、旋转、位置，切到对应页面再调即可。要直接拖动水印，先点下方「拖动摆放」，拖完点「完成摆放」。找不到乐器时，可把面板切到左侧。</div>
+  </div>
+  <div id="diyResize" title="拖动调整面板大小"></div>
+</aside>
+
+<script src="appearance.js"></script>
+</body>
+</html>
